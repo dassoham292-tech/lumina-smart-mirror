@@ -657,7 +657,11 @@ class MirrorRequestHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/mood/analyze":
-            result = score_mood_from_metrics(body)
+            try:
+                result = score_mood_from_metrics(body)
+            except (ValueError, TypeError):
+                self._send_json(400, {"error": "Metrics must be numbers"})
+                return
             save = bool(body.get("record", True))
             if save:
                 source = str(body.get("source", "camera"))
