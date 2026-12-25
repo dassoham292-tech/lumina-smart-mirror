@@ -267,7 +267,8 @@ async function startServer() {
         res.status(upstream.status).set("Content-Type", contentType).send(text);
         return;
       } catch {
-        pythonAvailable = false;
+        res.status(502).json({ error: "Python backend did not respond." });
+        return;
       }
     }
 
@@ -464,7 +465,12 @@ async function startServer() {
 
   // Live API WebSocket bridge
   const server = http.createServer(app);
-  const wss = new WebSocketServer({ server, path: "/live" });
+  const wss = new WebSocketServer({
+    server,
+    path: "/live",
+    verifyClient: ({ origin, req }: { origin: string; req: http.IncomingMessage }) =>
+      origin === `http://${req.headers.host}` || origin === `https://${req.headers.host}`,
+  });
   wss.on("error", (err) => {
     console.warn("[server] WebSocketServer error:", err.message);
   });
@@ -700,7 +706,7 @@ async function startServer() {
   }
 
   // Bind HTTP port immediately so Cloud Run startup healthchecks pass without waiting on python3
-  server.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, process.env.HOST || "127.0.0.1", () => {
     console.log(`[server] Lumina Smart Mirror listening on http://localhost:${PORT}`);
   });
 
