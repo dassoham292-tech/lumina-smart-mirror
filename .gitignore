@@ -1,0 +1,39 @@
+# Dependencies & builds
+node_modules/
+build/
+dist/
+coverage/
+.vite/
+server.js
+*.tsbuildinfo
+
+# Environment & secrets
+.env*
+!.env.example
+
+# Python backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Local SQLite database (auto-created on startup)
+backend/mirror_data.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Logs & temp files
+*.log
+npm-debug.log*
+.verify/
+.aistudio/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
