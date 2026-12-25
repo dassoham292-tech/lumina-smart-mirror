@@ -463,7 +463,8 @@ def fetch_weather(city_id: str, lat: float | None = None, lon: float | None = No
             "source": "open-meteo",
             "updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         }
-    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
+        sys.stderr.write(f"[weather] Open-Meteo failed: {exc!r}\n")
         return {
             "cityId": preset["id"],
             "city": preset["name"],
