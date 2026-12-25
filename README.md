@@ -26,7 +26,7 @@ It classifies and responds to four emotional states:
 
 Make sure the following are installed on your machine:
 
-- **Node.js** `20+` (or `22+` recommended) and **npm**
+- **Node.js** `22.18+` and **npm**
 - **Python** `3.10+` (`3.11` used in development) — uses only the Python standard library (`http.server`, `sqlite3`, `urllib`), so **no `pip install` is needed**
 - Optional: A **Gemini API key** (needed for `gemini-4-live` voice conversations, webcam **Check expression**, and AI-generated **New reflection** quotes)
 
