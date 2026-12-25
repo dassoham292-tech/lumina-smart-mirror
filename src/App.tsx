@@ -83,7 +83,7 @@ export default function App() {
   const [lastConfidence, setLastConfidence] = useState<number | null>(null);
   const [lastProbabilities, setLastProbabilities] = useState<Record<MoodId, number> | null>(null);
   const [lastObservation, setLastObservation] = useState<string | null>(null);
-  const scanIndexRef = useRef(0);
+
   const analyzingRef = useRef(false);
 
   // Soundscape state
@@ -257,7 +257,7 @@ export default function App() {
           : "Local camera analysis enabled"
       );
     } catch {
-      setCameraNotice("Camera permission declined. You can still scan simulated light or pick a mood.");
+      setCameraNotice("Camera permission declined. You can still pick a mood.");
     }
   }, [autoScanEnabled, cameraActive, showNotice, stopCamera]);
 
@@ -302,16 +302,8 @@ export default function App() {
         }
 
         if (!metrics) {
-          if (isAuto) return;
-          // Rotate across four realistic ambient feature profiles when camera is off
-          const samples = [
-            { brightness: 0.68, warmth: 0.70, motion: 0.12, symmetry: 0.90, contrast: 0.34, localHour: 11 }, // calm
-            { brightness: 0.56, warmth: 0.30, motion: 0.66, symmetry: 0.42, contrast: 0.78, localHour: 15 }, // stressed
-            { brightness: 0.18, warmth: 0.34, motion: 0.06, symmetry: 0.60, contrast: 0.18, localHour: 23 }, // emotionally_broken
-            { brightness: 0.60, warmth: 0.48, motion: 0.05, symmetry: 0.94, contrast: 0.66, localHour: 10 }, // focused
-          ];
-          metrics = samples[scanIndexRef.current % samples.length];
-          scanIndexRef.current += 1;
+          if (!isAuto) showNotice("Turn on the camera to scan.");
+          return;
         }
 
         const result = await analyzeMoodMetrics(metrics, {
