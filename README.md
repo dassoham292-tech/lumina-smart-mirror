@@ -9,6 +9,10 @@ It classifies and responds to four emotional states:
 - **Emotionally Broken** (`2700K` · Ember Sanctuary · *Gentle Shelter* + gentle grounding cue)
 - **Focused** (`6200K` · Nordic Alabaster · *Clear Pulse*)
 
+## About
+
+Lumina combines camera-based mood analysis, real-time Gemini voice interactions, adaptive lighting, ambient audio, weather, calendar management, and mood history in a polished mirror interface. It is designed as an interactive, privacy-conscious companion that keeps local mood and schedule data in SQLite while offering optional cloud-powered AI features.
+
 ---
 
 ## Features
