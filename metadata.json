@@ -1,0 +1,6 @@
+{
+  "name": "Lumina Smart Mirror",
+  "description": "An emotion-responsive smart mirror with local camera mood analysis, adaptive ambient lighting, curated quotes, ambient soundscapes, calendar, weather, a Python backend, and real-time voice conversations.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
