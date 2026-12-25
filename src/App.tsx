@@ -41,10 +41,10 @@ import {
   deleteMoodEntry,
   fetchMirrorContext,
   fetchPersonalizedReflection,
-  fetchWeather,
   logManualMood,
   toggleCalendarEvent,
 } from "./utils/api";
+import { fetchWeather } from "./utils/weather";
 import { soundscapeEngine } from "./utils/soundscape";
 import { useLiveVoice, type LiveToolEvent } from "./hooks/useLiveVoice";
 import { MirrorBackdrop } from "./components/MirrorBackdrop";
@@ -142,7 +142,9 @@ export default function App() {
         setProfiles(data.profiles);
         setMoodHistory(data.history);
         setEvents(data.events);
-        setWeather(data.weather);
+        fetchWeather({ city: weatherCity, unit: weatherUnit })
+          .then((res) => active && setWeather(res.weather))
+          .catch(() => showNotice("Unable to load weather."));
         if (data.cities?.length) setCities(data.cities);
         if (data.latestMood && data.profiles[data.latestMood]) {
           const p = data.profiles[data.latestMood];
