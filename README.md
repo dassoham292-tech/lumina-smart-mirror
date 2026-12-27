@@ -1,102 +1,239 @@
 # Lumina — Emotion-Responsive Smart Mirror
 
-Lumina is a full-stack, emotion-responsive smart mirror featuring a **Python 3.11 + SQLite** backend, a **React + Vite + Tailwind CSS** mirror display, adaptive ambient lighting and soundscapes, live weather (Open-Meteo), calendar management, and real-time voice conversations powered by **`gemini-4-live`**.
+<p align="center">
+  <strong>An intelligent smart mirror that adapts its environment to your emotional state.</strong>
+</p>
 
-It classifies and responds to four emotional states:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-2026-blue?logo=react" />
+  <img src="https://img.shields.io/badge/Python-3.11-yellow?logo=python" />
+  <img src="https://img.shields.io/badge/SQLite-Database-blue?logo=sqlite" />
+  <img src="https://img.shields.io/badge/AI-Gemini-8E75B2?logo=google" />
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" />
+</p>
 
-- **Calm** (`5200K` · Coastal Mist · *Mist Horizon*)
-- **Stressed** (`4000K` · Eucalyptus Dusk · *Moss & Rain*)
-- **Emotionally Broken** (`2700K` · Ember Sanctuary · *Gentle Shelter* + gentle grounding cue)
-- **Focused** (`6200K` · Nordic Alabaster · *Clear Pulse*)
-
----
-
-## Features
-
-- **4-State Emotion Detection** — Local camera frame metric analysis scored by the Python backend (`/api/py/mood/analyze`), plus opt-in multimodal facial expression analysis (`/api/mirror/analyze-expression`) when the webcam is enabled.
-- **Live Voice Conversations (`gemini-4-live`)** — Real-time bidirectional audio over WebSocket (`/live`) with live transcription, voice selection (`Zephyr`, `Kore`, `Puck`, `Charon`), interruption support, and tool calls to adjust mood, lighting, ambient soundscapes, and calendar events.
-- **Adaptive Lighting & Curated Visuals** — Cross-fading architectural glass mood backdrops, perimeter LED glow halo, brightness slider, and reflection opacity control.
-- **Ambient Soundscapes** — Built-in Web Audio API synthesizer tailored to each emotional state (no external audio files required).
-- **Schedule & Mood History (SQLite)** — Add, complete, and delete daily events and view your emotional valence trend chart, persisted in `backend/mirror_data.db`.
-- **Live Weather** — Powered by Open-Meteo via the Python backend with city presets, browser GPS support, and `°C / °F` switching (with offline fallback estimates).
+<p align="center">
+  <a href="https://lumina-smart-mirror.onrender.com">Live Demo</a> •
+  <a href="https://github.com/dassoham292-tech/lumina-smart-mirror">Repository</a>
+</p>
 
 ---
 
-## Prerequisites
+## Overview
 
-Make sure the following are installed on your machine:
+**Lumina** is a full-stack, emotion-responsive smart mirror designed to create a more personalized and interactive everyday experience.
 
-- **Node.js** `22.18+` and **npm**
-- **Python** `3.10+` (`3.11` used in development) — uses only the Python standard library (`http.server`, `sqlite3`, `urllib`), so **no `pip install` is needed**
-- Optional: A **Gemini API key** (needed for `gemini-4-live` voice conversations, webcam **Check expression**, and AI-generated **New reflection** quotes)
+By combining webcam-based expression analysis, AI-powered voice interaction, and adaptive environmental controls, Lumina transforms a conventional mirror interface into an intelligent companion.
 
-> **Note:** On macOS/Linux, confirm `python3` is available on your `PATH` by running `python3 --version`. If you are on Windows and your command is `python` instead of `python3`, run the Python backend separately (see below) or alias `python3`.
+The system responds to four emotional states — Calm, Stressed, Emotionally Broken, and Focused — by dynamically adjusting ambient lighting, visual themes, and soundscapes.
 
----
+It also integrates real-time weather information, daily scheduling, mood history, and conversational AI to create a unified smart environment.
 
-## Running Locally
+## Key Features
 
-### 1. Install Node dependencies
+### 🧠 Emotion Detection
+- Four-state emotion classification.
+- Local camera-frame metric analysis using the Python backend.
+- Optional AI-powered facial expression analysis.
+- Mood history and emotional trend visualization.
+
+### 💡 Adaptive Environment
+- Dynamic lighting temperature based on detected mood.
+- Personalized visual themes and ambient backgrounds.
+- Adjustable brightness and reflection opacity.
+- Smooth visual transitions.
+
+### 🎙️ AI Voice Companion
+- Real-time bidirectional voice conversations using Gemini Live.
+- Live speech transcription.
+- Multiple AI voice options.
+- Voice-controlled interaction with mirror features.
+- Support for interruptions and contextual tool calls.
+
+### 🎵 Adaptive Soundscapes
+- Procedurally generated ambient audio using the Web Audio API.
+- Mood-specific sound environments.
+- No external audio files required.
+
+### 🌤️ Smart Information Dashboard
+- Live weather integration through Open-Meteo.
+- Location-based weather support.
+- Celsius and Fahrenheit switching.
+- Daily schedule and event management.
+- Persistent mood history using SQLite.
+
+## Emotion-Based Environment
+
+Lumina adapts its environment according to four supported emotional categories.
+
+| Emotional State | Lighting | Environment |
+|---|---|---|
+| Calm | 5200K | Coastal Mist |
+| Stressed | 4000K | Eucalyptus Dusk |
+| Emotionally Broken | 2700K | Ember Sanctuary |
+| Focused | 6200K | Nordic Alabaster |
+
+*These are application-defined response profiles, not clinical mood assessments.*
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Backend | Python 3.11 |
+| Database | SQLite |
+| Server | Node.js, Express |
+| AI Integration | Google Gemini API |
+| Real-Time Communication | WebSockets |
+| Audio Processing | Web Audio API |
+| Weather | Open-Meteo API |
+
+## System Architecture
+
+Lumina uses a hybrid architecture combining a Python backend with a Node.js application server and a React frontend.
+
+```text
+              USER INTERACTION
+                     |
+                     v
+            REACT + VITE FRONTEND
+                     |
+                     v
+             EXPRESS SERVER
+              /           \
+             /             \
+            v               v
+      PYTHON BACKEND     GEMINI API
+            |               |
+            v               v
+       SQLITE DB       AI VOICE & VISION
+            |
+            v
+      MOOD / SCHEDULE /
+      WEATHER DATA
+            |
+            v
+      ADAPTIVE MIRROR UI
+```
+
+### Core Components
+
+- **React Frontend:** Handles the mirror interface, visual effects, user interactions, and application state.
+- **Python Backend:** Manages mood analysis, weather requests, calendar operations, and persistent data.
+- **Express Server:** Connects frontend services with the Python backend and provides the Gemini WebSocket bridge.
+- **SQLite:** Stores calendar events and mood history.
+- **Gemini API:** Powers optional AI expression analysis, contextual reflections, and live voice conversations.
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js 22.18+
+- npm
+- Python 3.10+
+- Google Gemini API key (optional, for AI-powered features)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/dassoham292-tech/lumina-smart-mirror.git
+
+cd lumina-smart-mirror
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configure environment variables
+### 3. Configure Environment Variables
 
-Copy `.env.example` to `.env`:
+Create a `.env` file using the example configuration:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` and add your Gemini API key:
+Add your Gemini API key:
 
 ```env
-GEMINI_API_KEY="your-gemini-api-key-here"
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-*(Without `GEMINI_API_KEY`, the clock, weather, SQLite calendar, mood log, lighting, soundscapes, and local Python 4-state mood scorer still work; voice chat, webcam expression checks, and AI quote refreshes require the key.)*
+The application supports core mirror functionality without an API key. Gemini-dependent features require valid API credentials.
 
-### 3. Start the app (development)
+### 4. Run the Application
 
 ```bash
 npm run dev
 ```
 
-This single command automatically:
-1. Spawns the Python backend (`backend/app.py`) on `http://127.0.0.1:8001`
-2. Creates and seeds `backend/mirror_data.db` on first boot
-3. Starts the Express server, Vite middleware, and `/live` WebSocket bridge on **`http://localhost:3000`**
+This starts:
+- Python backend on `http://127.0.0.1:8001`
+- Express and Vite application server on `http://localhost:3000`
+- WebSocket bridge for live voice interaction
 
-Open **`http://localhost:3000`** in your browser. Allow camera/microphone/location permissions when prompted for live webcam scanning, voice conversations, and GPS weather.
+Open your browser and navigate to:
 
----
-
-## Running the Python Backend Separately (Optional)
-
-If you want to run or inspect the Python backend in its own terminal (or if your OS invokes `python` instead of `python3`), start it first:
-
-```bash
-PYTHON_BACKEND_PORT=8001 python3 backend/app.py
+```text
+http://localhost:3000
 ```
 
-When you run `npm run dev` afterward, `server.ts` detects that `http://127.0.0.1:8001/api/health` is already live and automatically reuses it.
+Allow the necessary browser permissions for camera, microphone, and location-based features.
 
----
+## API Reference
 
-## Production Build & Start
+### Python Backend
 
-```bash
-npm run build
-NODE_ENV=production npm start
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/py/health` | Backend health check |
+| GET | `/api/py/context` | Retrieve mirror context |
+| POST | `/api/py/mood/analyze` | Analyze mood metrics |
+| GET / POST / DELETE | `/api/py/mood/history` | Manage mood history |
+| GET / POST / PATCH / DELETE | `/api/py/calendar` | Manage calendar events |
+| GET | `/api/py/weather` | Retrieve weather information |
+
+### AI & Real-Time Services
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/mirror/reflect` | Generate contextual reflections |
+| POST | `/api/mirror/analyze-expression` | AI-powered expression analysis |
+| WebSocket | `/live` | Real-time voice interaction |
+
+## Project Structure
+
+```text
+lumina-smart-mirror/
+│
+├── backend/
+│   └── app.py
+│
+├── public/
+│
+├── server/
+│
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── types/
+│   ├── utils/
+│   ├── App.tsx
+│   └── index.css
+│
+├── .env.example
+├── server.ts
+├── package.json
+├── vite.config.ts
+└── README.md
 ```
 
-The production server listens on `http://localhost:3000` (configurable via `PORT`).
-
----
-
-## Tests & Type Checking
+## Testing & Validation
 
 Run the frontend unit tests:
 
@@ -104,53 +241,47 @@ Run the frontend unit tests:
 npx tsx --test src/utils/mirrorLogic.test.ts
 ```
 
-Verify the Python syntax and 4-state scorer:
+Check Python syntax:
 
 ```bash
 python3 -m py_compile backend/app.py
 ```
 
-Run TypeScript type checking:
+Run TypeScript checks:
 
 ```bash
 npm run lint
 ```
 
+## Privacy & Permissions
+
+- Camera and microphone access require explicit browser permissions.
+- Webcam-based expression analysis is optional.
+- Gemini-powered features require an API key.
+- Location access is used for location-based weather information.
+
+Avoid committing API keys or other credentials to version control.
+
+## Future Scope
+
+Potential areas for further development include:
+
+- Integration with physical smart mirrors and IoT lighting systems.
+- Improved emotion recognition through dedicated machine learning models.
+- Personalized recommendations based on long-term usage patterns.
+- Integration with smart home ecosystems.
+- Expanded voice assistant capabilities.
+
+## License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
 ---
 
-## Project Structure
+<p align="center">
+  <strong>Built with Python, AI, and a vision for smarter everyday interactions.</strong>
+</p>
 
-```text
-├── backend/
-│   ├── app.py                 # Python 3.11 stdlib HTTP + SQLite backend
-│   └── mirror_data.db         # Auto-created SQLite database (calendar & mood log)
-├── server.ts                  # Express + Vite + Python spawner/proxy + Gemini Live WS
-├── src/
-│   ├── App.tsx                # Main mirror UI shell and state orchestration
-│   ├── index.css              # Tailwind v4 theme variables, fonts, sliders
-│   ├── components/            # MirrorBackdrop, WeatherWidget, VoiceDrawer, Lighting/Music popovers, ScheduleDrawer
-│   ├── hooks/useLiveVoice.ts  # 16kHz mic capture & 24kHz PCM playback for gemini-4-live
-│   ├── types/mirror.ts        # Shared TypeScript types
-│   └── utils/                 # Pure mood/frame logic, unit tests, API client, Web Audio synthesizer
-└── .env.example               # Environment variable template
-```
-
-## API Endpoints
-
-- **Python Backend** (proxied at `/api/py/*`):
-  - `GET /api/py/health` — Backend status check
-  - `GET /api/py/context` — Hydrates profiles, mood history, calendar events, and weather
-  - `POST /api/py/mood/analyze` — Scores anonymized frame metrics into `calm`, `stressed`, `emotionally_broken`, or `focused`
-  - `GET / POST / DELETE /api/py/mood/history` — Read, log, or clear mood entries
-  - `GET / POST / PATCH / DELETE /api/py/calendar` — Full calendar CRUD
-  - `GET /api/py/weather` — Live Open-Meteo weather lookup (`?city=...&unit=C|F` or `?lat=...&lon=...`)
-- **Node / Gemini Endpoints**:
-  - `POST /api/mirror/reflect` — Generates a short contextual reflection quote (`gemini-helium`)
-  - `POST /api/mirror/analyze-expression` — Opt-in webcam frame 4-state expression check (`gemini-helium`)
-  - `WS /live` — Real-time voice conversation bridge (`gemini-4-live`)
-
-## Troubleshooting
-
-- **Python backend fails to start:** Verify `python3` is installed (`python3 --version`) and port `8001` is free, or run `PYTHON_BACKEND_PORT=8002` with both `backend/app.py` and `npm run dev`.
-- **Voice or expression check returns an error:** Check that `GEMINI_API_KEY` is set in `.env` and restart `npm run dev`.
-- **Camera or microphone blocked:** Browsers require `localhost` or `https://` for `getUserMedia`. Confirm site permissions in your browser address bar.
+<p align="center">
+  Developed by <a href="https://github.com/dassoham292-tech">Soham Das</a>
+</p>
