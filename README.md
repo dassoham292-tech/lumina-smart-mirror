@@ -29,6 +29,12 @@ The system responds to four emotional states — Calm, Stressed, Emotionally Bro
 
 It also integrates real-time weather information, daily scheduling, mood history, and conversational AI to create a unified smart environment.
 
+## Interface Preview
+
+<p align="center">
+  <img src="assets/lumina-smart-mirror.png" alt="Lumina smart mirror interface" width="900" />
+</p>
+
 ## Key Features
 
 ### 🧠 Emotion Detection
